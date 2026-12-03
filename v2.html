@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MASA Medcare Clinic Melaka | Smart Clinical Operations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #F8FAFC;
+    --bg-card: #FFFFFF;
+    --border-subtle: #E2E8F0;
+    --blue-primary: #6FA8DC;
+    --blue-dark: #4A83B8;
+    --blue-tint: #EBF4FC;
+    --pink-primary: #E89EB8;
+    --pink-dark: #C46F8E;
+    --pink-tint: #FDF2F6;
+    --text-primary: #1E293B;
+    --text-secondary: #64748B;
+    --success-bg: #ECFDF5;
+    --success-text: #065F46;
+    --warn-bg: #FFFBEB;
+    --warn-text: #92400E;
+    --danger-bg: #FEF2F2;
+    --danger-text: #991B1B;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-soft: 0 4px 16px rgba(30, 41, 59, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app-shell {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .top-header {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 14px 20px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--blue-tint) 0%, var(--pink-tint) 100%);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--blue-dark);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .status-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pill-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-main);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .pill-toggle:hover {
+    border-color: var(--blue-primary);
+  }
+
+  .pill-toggle.online {
+    background: var(--blue-tint);
+    border-color: var(--blue-primary);
+    color: var(--blue-dark);
+  }
+
+  .pill-toggle.offline {
+    background: var(--pink-tint);
+    border-color: var(--pink-primary);
+    color: var(--pink-dark);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .role-switcher {
+    display: inline-flex;
+    background: var(--bg-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 3px;
+  }
+
+  .role-btn {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .role-btn.active {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+
+  .pov-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--pink-primary);
+    background: var(--bg-card);
+    color: var(--pink-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .pov-toggle-btn:hover {
+    background: var(--pink-tint);
+  }
+
+  .pov-toggle-btn.active {
+    background: var(--pink-primary);
+    color: #FFFFFF;
+    border-color: var(--pink-dark);
+  }
+
+  .pov-switch-pill {
+    width: 34px;
+    height: 18px;
+    border-radius: 999px;
+    background: #CBD5E1;
+    position: relative;
+    display: inline-block;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .pov-toggle-btn.active .pov-switch-pill {
+    background: #FFFFFF;
+  }
+
+  .pov-switch-knob {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+
+  .pov-toggle-btn.active .pov-switch-knob {
+    transform: translateX(16px);
+    background: var(--pink-dark);
+  }
+
+  .workspace-pov-bar {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--pink-primary);
+    border-radius: var(--radius-lg);
+    padding: 12px 18px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 8px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .nav-tab {
+    flex: 1 1 auto;
+    min-width: 150px;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+  }
+
+  .nav-tab:hover {
+    background: var(--bg-main);
+    color: var(--text-primary);
+  }
+
+  .nav-tab.active {
+    background: var(--blue-tint);
+    border-color: var(--blue-primary);
+    color: var(--blue-dark);
+  }
+
+  .nav-tab.pink-tab.active {
+    background: var(--pink-tint);
+    border-color: var(--pink-primary);
+    color: var(--pink-dark);
+  }
+
+  .view-section {
+    display: none;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .view-section.active {
+    display: flex;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .kpi-card.blue-accent {
+    border-top: 3px solid var(--blue-primary);
+  }
+
+  .kpi-card.pink-accent {
+    border-top: 3px solid var(--pink-primary);
+  }
+
+  .kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .kpi-value {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+
+  .kpi-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .bento-two-col {
+    display: grid;
+    grid-template-columns: 1.05fr 1.35fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .bento-equal-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 12px;
+  }
+
+  .card-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .card-subtitle {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--bg-main);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue-primary);
+    background: var(--bg-card);
+  }
+
+  .search-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .btn-blue {
+    background: var(--blue-primary);
+    color: #FFFFFF;
+  }
+
+  .btn-blue:hover {
+    background: var(--blue-dark);
+  }
+
+  .btn-pink {
+    background: var(--pink-primary);
+    color: #FFFFFF;
+  }
+
+  .btn-pink:hover {
+    background: var(--pink-dark);
+  }
+
+  .btn-soft-blue {
+    background: var(--blue-tint);
+    border-color: var(--blue-primary);
+    color: var(--blue-dark);
+  }
+
+  .btn-soft-pink {
+    background: var(--pink-tint);
+    border-color: var(--pink-primary);
+    color: var(--pink-dark);
+  }
+
+  .btn-outline {
+    background: var(--bg-card);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--blue-primary);
+  }
+
+  .table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+    text-align: left;
+    font-size: 13px;
+  }
+
+  th {
+    background: var(--bg-main);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    vertical-align: middle;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  .token-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+
+  .token-w, .token-a {
+    background: var(--blue-tint);
+    color: var(--blue-dark);
+  }
+
+  .token-m, .token-p {
+    background: var(--pink-tint);
+    color: var(--pink-dark);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .status-waiting {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+  }
+
+  .status-serving {
+    background: var(--blue-tint);
+    color: var(--blue-dark);
+  }
+
+  .status-called {
+    background: var(--blue-tint);
+    border: 1px solid var(--blue-primary);
+    color: var(--blue-dark);
+  }
+
+  .status-delayed {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+  }
+
+  .status-missed {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+  }
+
+  .status-pharmacy {
+    background: var(--pink-tint);
+    color: var(--pink-dark);
+  }
+
+  .status-completed, .status-delivered {
+    background: var(--success-bg);
+    color: var(--success-text);
+  }
+
+  .tv-board {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 18px;
+  }
+
+  .tv-side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tv-sub-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tv-chip {
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-main);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .tv-chip.delayed {
+    background: var(--warn-bg);
+    border-color: #F59E0B;
+    color: var(--warn-text);
+  }
+
+  .tv-chip.missed {
+    background: var(--danger-bg);
+    border-color: #EF4444;
+    color: var(--danger-text);
+  }
+
+  .patient-queue-strip {
+    background: linear-gradient(135deg, var(--blue-tint) 0%, var(--pink-tint) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .patient-verify-row {
+    display: grid;
+    grid-template-columns: 0.85fr 1.25fr 1fr auto auto;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .patient-verify-msg {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+
+  .whatsapp-frame {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background: var(--bg-main);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .whatsapp-top {
+    background: var(--pink-tint);
+    border-bottom: 1px solid var(--pink-primary);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .inquiry-card {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    background: var(--bg-main);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .now-serving-box {
+    background: linear-gradient(135deg, var(--blue-tint) 0%, #FFFFFF 100%);
+    border: 2px solid var(--blue-primary);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .now-serving-box.maternal {
+    background: linear-gradient(135deg, var(--pink-tint) 0%, #FFFFFF 100%);
+    border-color: var(--pink-primary);
+  }
+
+  .tv-kicker {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .tv-token-huge {
+    font-size: 68px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+
+  .tv-room-pill {
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue-dark);
+  }
+
+  .next-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .next-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-main);
+  }
+
+  .chat-window {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-main);
+    padding: 14px;
+    height: 260px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .chat-msg {
+    max-width: 85%;
+    padding: 10px 13px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .chat-msg.bot {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    align-self: flex-start;
+  }
+
+  .chat-msg.user {
+    background: var(--blue-tint);
+    border: 1px solid var(--blue-primary);
+    color: var(--text-primary);
+    align-self: flex-end;
+  }
+
+  .chat-msg.alert {
+    background: var(--pink-tint);
+    border: 1px solid var(--pink-primary);
+    color: var(--pink-dark);
+    align-self: flex-start;
+    font-weight: 600;
+  }
+
+  .quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .chip-btn {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+
+  .chip-btn:hover {
+    border-color: var(--pink-primary);
+    background: var(--pink-tint);
+  }
+
+  .vitals-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: var(--bg-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 12px;
+  }
+
+  .vital-cell span {
+    display: block;
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .vital-cell strong {
+    font-size: 15px;
+    color: var(--text-primary);
+  }
+
+  .booking-confirm-box {
+    display: none;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--pink-tint);
+    border: 1px solid var(--pink-primary);
+    color: var(--text-primary);
+    font-size: 13px;
+  }
+
+  .booking-confirm-box.show {
+    display: block;
+  }
+
+  .toast-banner {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--text-primary);
+    color: #FFFFFF;
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+    max-width: 360px;
+  }
+
+  .toast-banner.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .footer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 980px) {
+    .kpi-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .bento-two-col, .bento-equal-col, .tv-board {
+      grid-template-columns: 1fr;
+    }
+    .patient-verify-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .kpi-grid, .form-grid, .vitals-strip {
+      grid-template-columns: 1fr;
+    }
+    .patient-verify-row {
+      grid-template-columns: 1fr;
+    }
+    .tv-token-huge {
+      font-size: 52px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="top-header">
+    <div class="brand-group">
+      <div class="brand-badge">MM</div>
+      <div>
+        <div class="brand-title">MASA Medcare Clinic Melaka</div>
+        <div class="brand-sub">Ayer Molek, Melaka • Daily 9:00 AM – 11:00 PM • Hybrid Local-Edge System</div>
+      </div>
+    </div>
+
+    <div class="status-controls">
+      <button type="button" id="edgeSyncBtn" class="pill-toggle online" onclick="toggleEdgeMode()">
+        <span class="status-dot"></span>
+        <span id="edgeSyncLabel">Local Edge + Cloud Sync: ONLINE</span>
+      </button>
+
+      <div class="role-switcher" role="group" aria-label="Role-Based Access Switcher">
+        <button type="button" id="roleRecBtn" class="role-btn active" onclick="setRole('Receptionist')">Receptionist View</button>
+        <button type="button" id="roleDocBtn" class="role-btn" onclick="setRole('Doctor')">Doctor View</button>
+      </div>
+
+      <button type="button" id="headerPovToggle" class="pov-toggle-btn" onclick="togglePatientPOV()">
+        <span class="pov-switch-pill"><span class="pov-switch-knob"></span></span>
+        <span>Patient POV</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="System Modules">
+    <button type="button" class="nav-tab active" data-tab="reception" onclick="switchTab('reception')">Reception &amp; Queue</button>
+    <button type="button" class="nav-tab pink-tab" data-tab="tv" onclick="switchTab('tv')">Waiting Room TV</button>
+    <button type="button" class="nav-tab" data-tab="doctor" onclick="switchTab('doctor')">Doctor &amp; Inquiries</button>
+    <button type="button" class="nav-tab" data-tab="whatsapp" onclick="switchTab('whatsapp')">WhatsApp Simulator</button>
+    <button type="button" class="nav-tab pink-tab" data-tab="audit" onclick="switchTab('audit')">Reminders &amp; PDPA Log</button>
+  </nav>
+
+  <section id="tab-reception" class="view-section active">
+    <div class="workspace-pov-bar">
+      <div>
+        <strong style="font-size:14px;">Receptionist Workspace</strong>
+        <span style="font-size:12.5px;color:var(--text-secondary);margin-left:8px;">Toggle into the dedicated Patient POV Dashboard to experience queue delay, booking, Web AI FAQ &amp; WhatsApp chat from a patient's perspective.</span>
+      </div>
+      <button type="button" class="btn btn-soft-pink" onclick="togglePatientPOV(true)">Switch to Patient POV Dashboard</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card blue-accent">
+        <div class="kpi-label">Waiting Patients</div>
+        <div class="kpi-value" id="kpiWaiting">0</div>
+        <div class="kpi-note">Klinik Kesihatan-style flow</div>
+      </div>
+      <div class="kpi-card pink-accent">
+        <div class="kpi-label">Delayed / Missed Queue</div>
+        <div class="kpi-value" id="kpiDelayedMissed">0</div>
+        <div class="kpi-note">Patients delayed or no-response on call</div>
+      </div>
+      <div class="kpi-card blue-accent">
+        <div class="kpi-label">Today's Appointments</div>
+        <div class="kpi-value" id="kpiBookings">0</div>
+        <div class="kpi-note">Online + Walk-in unified</div>
+      </div>
+      <div class="kpi-card pink-accent">
+        <div class="kpi-label">Offline Local Sync Queue</div>
+        <div class="kpi-value" id="kpiOfflineQueue">0</div>
+        <div class="kpi-note" id="kpiOfflineNote">All records synced to cloud</div>
+      </div>
+    </div>
+
+    <div class="bento-two-col">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Patient IC Lookup &amp; Queue Intake</div>
+            <div class="card-subtitle">Fast lookup replaces Word, Excel &amp; KumoDoc re-entry</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="icSearchInput">Quick MyKad IC Search (Try: 920514-04-5522 or 590312-04-5189)</label>
+          <div class="search-row">
+            <input type="text" id="icSearchInput" placeholder="Enter MyKad IC number...">
+            <button type="button" class="btn btn-soft-blue" onclick="lookupPatientByIC()">Lookup</button>
+          </div>
+        </div>
+
+        <form id="registerForm" class="form-grid" onsubmit="handleQueueRegister(event)">
+          <div class="form-group full">
+            <label for="regName">Patient Full Name</label>
+            <input type="text" id="regName" required placeholder="e.g., Nurul Aina Binti Zulkifli">
+          </div>
+
+          <div class="form-group">
+            <label for="regIC">MyKad IC Number</label>
+            <input type="text" id="regIC" required placeholder="e.g., 920514-04-5522">
+          </div>
+
+          <div class="form-group">
+            <label for="regPhone">Phone Number (+60)</label>
+            <input type="text" id="regPhone" required placeholder="e.g., +6012-6489120">
+          </div>
+
+          <div class="form-group">
+            <label for="regBP">Blood Pressure (mmHg)</label>
+            <input type="text" id="regBP" required placeholder="e.g., 118/76" value="120/80">
+          </div>
+
+          <div class="form-group">
+            <label for="regBMI">BMI (kg/m²)</label>
+            <input type="text" id="regBMI" required placeholder="e.g., 22.4" value="22.5">
+          </div>
+
+          <div class="form-group">
+            <label for="regVisitType">Visit Category (KK Queue Prefix)</label>
+            <select id="regVisitType">
+              <option value="W">Walk-In General Consultation (W-Series)</option>
+              <option value="A">Scheduled Appointment Check-In (A-Series)</option>
+              <option value="M">Maternal / Antenatal Ultrasound (M-Series)</option>
+              <option value="P">Priority Senior / Pediatric (P-Series)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="regPanel">Insurance / Panel</label>
+            <select id="regPanel">
+              <option value="Self-Pay">Self-Pay</option>
+              <option value="CompuMed Panel">CompuMed Panel</option>
+              <option value="PMCare Panel">PMCare Panel</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <button type="submit" class="btn btn-blue" style="width: 100%;">Register &amp; Issue KK Queue Number</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Live Clinic Queue Management</div>
+            <div class="card-subtitle">Statuses: Waiting, Called, Delayed, Missed, In Consultation &amp; Completed</div>
+          </div>
+          <button type="button" class="btn btn-pink" onclick="callNextPatient()">Call Next Patient</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Patient &amp; MyKad</th>
+                <th>Vitals</th>
+                <th>Panel</th>
+                <th>Status</th>
+                <th>Queue Actions</th>
+              </tr>
+            </thead>
+            <tbody id="queueTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Unanswered Patient Inquiries (Escalated to Staff &amp; Doctor)</div>
+          <div class="card-subtitle">Only questions not answered by the AI FAQ bot or WhatsApp bot appear here</div>
+        </div>
+      </div>
+      <div id="receptionInquiryList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+  </section>
+
+  <section id="tab-tv" class="view-section">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Waiting Room Queue Display (Klinik Kesihatan Model)</div>
+          <div class="card-subtitle">Displayed on clinic waiting area TV screen over local wired LAN</div>
+        </div>
+        <button type="button" class="btn btn-blue" onclick="callNextPatient()">Call Next Number (With Chime)</button>
+      </div>
+
+      <div class="tv-board">
+        <div id="tvNowServingCard" class="now-serving-box">
+          <div class="tv-kicker">NOW SERVING</div>
+          <div class="tv-token-huge" id="tvCurrentToken">A-001</div>
+          <div id="tvCurrentPatient" style="font-size: 18px; font-weight: 600;">Nurul Aina Binti Zulkifli</div>
+          <div class="tv-room-pill">Consultation Room 1 — Doctor View</div>
+        </div>
+
+        <div class="tv-side-stack">
+          <div class="card" style="box-shadow: none;">
+            <div class="card-title">Next in Queue</div>
+            <div class="next-list" id="tvNextList"></div>
+          </div>
+
+          <div class="card" style="box-shadow: none;">
+            <div class="card-title">Delayed / Missed Tokens Board</div>
+            <div class="tv-sub-list" id="tvDelayedMissedList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-doctor" class="view-section">
+    <div class="workspace-pov-bar">
+      <div>
+        <strong style="font-size:14px;">Doctor Workspace</strong>
+        <span style="font-size:12.5px;color:var(--text-secondary);margin-left:8px;">Review vitals, complete consultations, reply to escalated inquiries, or toggle to the Patient POV Dashboard.</span>
+      </div>
+      <button type="button" class="btn btn-soft-pink" onclick="togglePatientPOV(true)">Switch to Patient POV Dashboard</button>
+    </div>
+
+    <div class="bento-two-col">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Active Consultation Workspace</div>
+            <div class="card-subtitle" id="docAccessSubtitle">Viewing active patient in Room 1</div>
+          </div>
+        </div>
+
+        <div id="docActivePatientHeader" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+          <div>
+            <strong id="docPatientName" style="font-size: 16px;">Nurul Aina Binti Zulkifli</strong>
+            <div id="docPatientMeta" style="font-size: 12.5px; color: var(--text-secondary);">Token: A-001 • CompuMed Panel</div>
+          </div>
+          <span id="docConsultStatusBadge" class="status-badge status-serving">In Consultation</span>
+        </div>
+
+        <div class="vitals-strip">
+          <div class="vital-cell">
+            <span>Blood Pressure</span>
+            <strong id="docPatientBP">116/74 mmHg</strong>
+          </div>
+          <div class="vital-cell">
+            <span>BMI</span>
+            <strong id="docPatientBMI">22.1 kg/m²</strong>
+          </div>
+          <div class="vital-cell">
+            <span>Visit Type</span>
+            <strong id="docPatientType">Maternal / Ultrasound</strong>
+          </div>
+        </div>
+
+        <form id="consultForm" class="form-grid" onsubmit="completeConsultation(event)">
+          <div class="form-group full">
+            <label for="docDiagnosis">Clinical Diagnosis / SOAP Assessment Notes</label>
+            <textarea id="docDiagnosis" rows="3" required placeholder="Enter clinical findings and assessment..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="docPrescription">E-Prescription (Sent to Pharmacy)</label>
+            <input type="text" id="docPrescription" required placeholder="e.g., Obimin Pluz 1 tab OD, Folic Acid 5mg">
+          </div>
+
+          <div class="form-group">
+            <label for="docFollowUpDate">Next Follow-Up Reminder Date</label>
+            <input type="date" id="docFollowUpDate" required>
+          </div>
+
+          <div class="form-group full">
+            <button type="submit" class="btn btn-blue" style="width: 100%;">Complete &amp; Send to Pharmacy + Schedule Reminder</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Pharmacy Dispensing &amp; Longitudinal History</div>
+            <div class="card-subtitle">Replaces manual paper handoffs &amp; scattered Excel logs</div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Token</th>
+                <th>Patient</th>
+                <th>Diagnosis &amp; Rx</th>
+                <th>Status</th>
+                <th>Dispense</th>
+              </tr>
+            </thead>
+            <tbody id="pharmacyTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Doctor &amp; Staff Reply Console — Unanswered Patient Inquiries</div>
+          <div class="card-subtitle">Reply directly to escalated Web AI &amp; WhatsApp questions that required human follow-up</div>
+        </div>
+      </div>
+      <div id="doctorInquiryList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+  </section>
+
+  <section id="tab-patient" class="view-section">
+    <div class="patient-queue-strip">
+      <div>
+        <div class="card-title">My Live Queue Turn</div>
+        <div class="card-subtitle" id="povQueueSummary">Search your visit using your Full MyKad IC or Full Name to check your turn</div>
+      </div>
+      <div class="patient-verify-row">
+        <select id="patientSearchMethod" aria-label="Search By Method" onchange="updatePatientSearchPlaceholder()">
+          <option value="ic">Search by Full IC</option>
+          <option value="name">Search by Full Name</option>
+        </select>
+        <input type="text" id="patientFullIcInput" aria-label="Full MyKad IC or Full Name" placeholder="Full MyKad IC (e.g., 920514-04-5522)">
+        <input type="text" id="patientVerifyPhoneInput" aria-label="Registered Phone Number (Optional)" placeholder="Phone (e.g., +6012-6489120)">
+        <button type="button" class="btn btn-blue" onclick="verifyPatientTurnByIC()">Check My Turn</button>
+        <button type="button" id="patientDelayBtn" class="btn btn-soft-pink" onclick="patientDelayMyTurn()" disabled>Delay My Turn</button>
+      </div>
+      <div class="patient-verify-msg" id="patientVerifyMsg">Enter your Full MyKad IC or Full Name to view your queue status. If more than one match appears by name, include your phone number to confirm your visit.</div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card blue-accent">
+        <div class="kpi-label">Your Queue Token</div>
+        <div class="kpi-value" id="povMyToken">—</div>
+        <div class="kpi-note" id="povMyType">Not checked yet</div>
+      </div>
+      <div class="kpi-card pink-accent">
+        <div class="kpi-label">Your Turn Status</div>
+        <div class="kpi-value" id="povMyStatus" style="font-size: 20px;">—</div>
+        <div class="kpi-note" id="povMyRoomInfo">Consultation Room 1</div>
+      </div>
+      <div class="kpi-card blue-accent">
+        <div class="kpi-label">Currently Called</div>
+        <div class="kpi-value" id="povNowCalled">—</div>
+        <div class="kpi-note" id="povAheadCount">Check your visit to see position</div>
+      </div>
+      <div class="kpi-card pink-accent">
+        <div class="kpi-label">Estimated Wait</div>
+        <div class="kpi-value" id="povEstWait">—</div>
+        <div class="kpi-note">Approximate waiting time</div>
+      </div>
+    </div>
+
+    <div class="bento-equal-col">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Book Appointment &amp; Upcoming Bookings</div>
+            <div class="card-subtitle">Self-service online booking &amp; scheduled clinic visits</div>
+          </div>
+        </div>
+
+        <form id="patientBookForm" class="form-grid" onsubmit="handleOnlineBooking(event)">
+          <div class="form-group full">
+            <label for="bookName">Full Name</label>
+            <input type="text" id="bookName" required placeholder="e.g., Siti Sarah Binti Othman">
+          </div>
+
+          <div class="form-group">
+            <label for="bookIC">MyKad IC Number</label>
+            <input type="text" id="bookIC" required placeholder="e.g., 950819-04-5012">
+          </div>
+
+          <div class="form-group">
+            <label for="bookPhone">WhatsApp Number (+60)</label>
+            <input type="text" id="bookPhone" required placeholder="e.g., +6017-3321980">
+          </div>
+
+          <div class="form-group full">
+            <label for="bookService">Select Clinic Service</label>
+            <select id="bookService">
+              <option value="General Medical Consultation">General Medical Consultation</option>
+              <option value="Antenatal & Obstetric Ultrasound Scan">Antenatal &amp; Obstetric Ultrasound Scan</option>
+              <option value="Childhood / Adult Vaccination">Childhood / Adult Vaccination</option>
+              <option value="Blood Test & Health Screening">Blood Test &amp; Health Screening</option>
+              <option value="Wound Care & Minor Procedure">Wound Care &amp; Minor Procedure</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="bookDate">Preferred Date</label>
+            <input type="date" id="bookDate" required>
+          </div>
+
+          <div class="form-group">
+            <label for="bookTime">Preferred Time Slot</label>
+            <select id="bookTime">
+              <option value="09:30 AM">09:30 AM (Morning)</option>
+              <option value="11:00 AM">11:00 AM (Morning)</option>
+              <option value="03:00 PM">03:00 PM (Afternoon)</option>
+              <option value="08:30 PM">08:30 PM (Evening)</option>
+              <option value="09:45 PM">09:45 PM (Night)</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <button type="submit" class="btn btn-pink" style="width: 100%;">Confirm Online Appointment</button>
+          </div>
+        </form>
+
+        <div id="bookingConfirmBox" class="booking-confirm-box"></div>
+
+        <div style="border-top:1px solid var(--border-subtle);padding-top:14px;display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div class="card-title" style="font-size:14px;">Check My Scheduled Appointment</div>
+            <div class="card-subtitle">Look up only your own appointment using your Full IC or Full Name</div>
+          </div>
+          <div class="search-row">
+            <select id="myBookingSearchMethod" aria-label="Booking Lookup Method" style="max-width:165px;" onchange="updateBookingLookupPlaceholder()">
+              <option value="ic">Full IC</option>
+              <option value="name">Full Name</option>
+            </select>
+            <input type="text" id="myBookingLookupInput" aria-label="Full IC or Full Name for Booking" placeholder="Enter your Full IC (e.g., 920514-04-5522)">
+            <button type="button" class="btn btn-soft-blue" onclick="lookupMyAppointment()">Find Booking</button>
+          </div>
+          <div id="myBookingLookupResult" style="font-size:13px;color:var(--text-secondary);">No booking lookup performed yet.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Patient Web AI FAQ Assistant</div>
+            <div class="card-subtitle">Answers clinic FAQs first; escalates only if unanswered or requested</div>
+          </div>
+          <button type="button" class="btn btn-soft-pink" onclick="escalateLastOrManual('web')">Escalate to Staff/Doc</button>
+        </div>
+
+        <div class="quick-chips">
+          <button type="button" class="chip-btn" onclick="askChannelFaq('web', 'What are your operating hours?')">Operating Hours</button>
+          <button type="button" class="chip-btn" onclick="askChannelFaq('web', 'Do you accept CompuMed panel?')">CompuMed Panel</button>
+          <button type="button" class="chip-btn" onclick="askChannelFaq('web', 'What ultrasound and clinic services are offered?')">Services &amp; Ultrasound</button>
+          <button type="button" class="chip-btn" onclick="askChannelFaq('web', 'How do I prepare for an antenatal ultrasound scan?')">Ultrasound Prep</button>
+        </div>
+
+        <div class="chat-window" id="webChatWindow"></div>
+
+        <form class="search-row" onsubmit="handleChannelChatSubmit(event, 'web')">
+          <input type="text" id="webChatInput" placeholder="Ask a FAQ or test an unanswered question (e.g., 'Can I bring my own lab result from hospital?')...">
+          <button type="submit" class="btn btn-blue">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">WhatsApp Patient Chat Simulator</div>
+          <div class="card-subtitle">Bot replies to standard FAQs first; escalates unanswered questions to staff/doctor</div>
+        </div>
+        <button type="button" class="btn btn-soft-pink" onclick="escalateLastOrManual('whatsapp')">Escalate to Staff/Doc</button>
+      </div>
+
+      <div class="whatsapp-frame">
+        <div class="whatsapp-top">
+          <div>
+            <strong style="font-size: 13.5px;">MASA Medcare Official WhatsApp</strong>
+            <div style="font-size: 11.5px; color: var(--text-secondary);">+6017-670 9442 • Automated FAQ + Staff Handoff</div>
+          </div>
+          <span class="status-badge status-completed">Bot Active</span>
+        </div>
+
+        <div class="quick-chips" style="padding: 10px 12px 0;">
+          <button type="button" class="chip-btn" onclick="askChannelFaq('whatsapp', 'What time does the clinic open and close?')">Hours (9am–11pm)</button>
+          <button type="button" class="chip-btn" onclick="askChannelFaq('whatsapp', 'How does the queue number system work?')">KK Queue Info</button>
+          <button type="button" class="chip-btn" onclick="askChannelFaq('whatsapp', 'Do you accept CompuMed panel?')">Panel Info</button>
+        </div>
+
+        <div class="chat-window" id="waChatWindow" style="border: none; border-radius: 0; height: 240px;"></div>
+
+        <form class="search-row" style="padding: 10px 12px; background: var(--bg-card); border-top: 1px solid var(--border-subtle);" onsubmit="handleChannelChatSubmit(event, 'whatsapp')">
+          <input type="text" id="waChatInput" placeholder="Type WhatsApp message (unanswered queries escalate to staff/doctor)...">
+          <button type="submit" class="btn btn-pink">Send WA</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-whatsapp" class="view-section">
+    <div class="bento-equal-col">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">WhatsApp Patient Chat Simulator</div>
+            <div class="card-subtitle">Bot replies to standard FAQs first; escalates unanswered questions to staff/doctor</div>
+          </div>
+          <button type="button" class="btn btn-soft-pink" onclick="escalateLastOrManual('whatsapp')">Escalate to Staff/Doc</button>
+        </div>
+
+        <div class="whatsapp-frame">
+          <div class="whatsapp-top">
+            <div>
+              <strong style="font-size: 13.5px;">MASA Medcare Official WhatsApp</strong>
+              <div style="font-size: 11.5px; color: var(--text-secondary);">+6017-670 9442 • Automated FAQ + Staff Handoff</div>
+            </div>
+            <span class="status-badge status-completed">Bot Active</span>
+          </div>
+
+          <div class="quick-chips" style="padding: 10px 12px 0;">
+            <button type="button" class="chip-btn" onclick="askChannelFaq('whatsapp', 'What time does the clinic open and close?')">Hours (9am–11pm)</button>
+            <button type="button" class="chip-btn" onclick="askChannelFaq('whatsapp', 'How does the queue number system work?')">KK Queue Info</button>
+            <button type="button" class="chip-btn" onclick="askChannelFaq('whatsapp', 'Do you accept CompuMed panel?')">Panel Info</button>
+          </div>
+
+          <div class="chat-window" id="waChatWindow" style="border: none; border-radius: 0; height: 270px;"></div>
+
+          <form class="search-row" style="padding: 10px 12px; background: var(--bg-card); border-top: 1px solid var(--border-subtle);" onsubmit="handleChannelChatSubmit(event, 'whatsapp')">
+          <input type="text" id="waChatInput" placeholder="Type WhatsApp message (unanswered queries escalate to staff/doctor)...">
+          <button type="submit" class="btn btn-pink">Send WA</button>
+        </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Escalated Inquiries &amp; Staff/Doctor Replies</div>
+          <div class="card-subtitle">Live status of unanswered inquiries escalated from Web Chat or WhatsApp</div>
+        </div>
+      </div>
+      <div id="waEscalatedStatusList" style="display: flex; flex-direction: column; gap: 10px;"></div>
+    </div>
+  </section>
+
+  <section id="tab-audit" class="view-section">
+    <div class="bento-equal-col">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Automated WhatsApp Confirmations &amp; Follow-Ups</div>
+            <div class="card-subtitle">Replaces manual staff reminder tracking</div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Message Type</th>
+                <th>Scheduled</th>
+                <th>Status</th>
+                <th>Trigger</th>
+              </tr>
+            </thead>
+            <tbody id="whatsappTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">PDPA 2010 / 2024 Security &amp; Activity Audit Log</div>
+            <div class="card-subtitle">Role-based access trail &amp; masked MyKad compliance</div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>User Role</th>
+                <th>Action Performed</th>
+                <th>Record Ref</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-bar">
+    <div>MASA Medcare Clinic Melaka • No. 32-G, Jalan Impian 2, Taman Pengkalan Impian, 75460 Ayer Molek, Melaka</div>
+    <button type="button" class="btn btn-outline" onclick="resetDemoData()">Reset Demo Data</button>
+  </footer>
+</div>
+
+<div id="toastBanner" class="toast-banner"></div>
+
+<script>
+  const STORAGE_KEY = 'masa_medcare_prototype_v2';
+
+  const defaultState = {
+    isOnline: true,
+    role: 'Receptionist',
+    previousStaffTab: 'reception',
+    activeTab: 'reception',
+    verifiedPatientId: '',
+    offlinePendingCount: 0,
+    counters: { W: 2, A: 2, M: 1, P: 1 },
+    patients: [
+      { name: 'Aisyah Humairah Binti Zulkifli', ic: '920514-04-5522', phone: '+6012-6489120', bp: '116/74', bmi: '22.1', panel: 'CompuMed Panel' },
+      { name: 'Noraini Binti Razak', ic: '881120-04-6104', phone: '+6019-7124489', bp: '128/82', bmi: '24.8', panel: 'Self-Pay' },
+      { name: 'Encik Ismail Bin Hashim', ic: '590312-04-5189', phone: '+6013-6091124', bp: '138/86', bmi: '25.3', panel: 'PMCare Panel' },
+      { name: 'Tan Mei Ling', ic: '940708-04-5830', phone: '+6016-2298741', bp: '112/70', bmi: '20.9', panel: 'CompuMed Panel' }
+    ],
+    queue: [
+      {
+        id: 'q1',
+        token: 'A-001',
+        prefix: 'A',
+        name: 'Aisyah Humairah Binti Zulkifli',
+        ic: '920514-04-5522',
+        phone: '+6012-6489120',
+        bp: '116/74',
+        bmi: '22.1',
+        visitType: 'Maternal / Ultrasound',
+        panel: 'CompuMed Panel',
+        status: 'In Consultation',
+        diagnosis: '',
+        prescription: '',
+        synced: true
+      },
+      {
+        id: 'q3',
+        token: 'W-001',
+        prefix: 'W',
+        name: 'Noraini Binti Razak',
+        ic: '881120-04-6104',
+        phone: '+6019-7124489',
+        bp: '128/82',
+        bmi: '24.8',
+        visitType: 'Walk-In General',
+        panel: 'Self-Pay',
+        status: 'Waiting',
+        diagnosis: '',
+        prescription: '',
+        synced: true
+      },
+      {
+        id: 'q4',
+        token: 'W-002',
+        prefix: 'W',
+        name: 'Hafizah Binti Kamaruddin',
+        ic: '910422-04-5311',
+        phone: '+6011-2890441',
+        bp: '122/78',
+        bmi: '23.0',
+        visitType: 'Walk-In General',
+        panel: 'Self-Pay',
+        status: 'Delayed',
+        diagnosis: '',
+        prescription: '',
+        synced: true
+      },
+      {
+        id: 'q5',
+        token: 'W-003',
+        prefix: 'W',
+        name: 'Farid Bin Abdullah',
+        ic: '900115-04-5402',
+        phone: '+6017-4450912',
+        bp: '124/79',
+        bmi: '23.6',
+        visitType: 'Walk-In General',
+        panel: 'CompuMed Panel',
+        status: 'Missed',
+        diagnosis: '',
+        prescription: '',
+        synced: true
+      },
+      {
+        id: 'q6',
+        token: 'M-001',
+        prefix: 'M',
+        name: 'Tan Mei Ling',
+        ic: '940708-04-5830',
+        phone: '+6016-2298741',
+        bp: '112/70',
+        bmi: '20.9',
+        visitType: 'Maternal / Ultrasound',
+        panel: 'CompuMed Panel',
+        status: 'Completed',
+        diagnosis: '24-Week Routine Antenatal Scan - Normal Fetal Growth',
+        prescription: 'Obimin Pluz 1 tab OD, Calcium Lactate 300mg BD',
+        synced: true
+      }
+    ],
+    appointments: [
+      { name: 'Aisyah Humairah Binti Zulkifli', ic: '920514-04-5522', phone: '+6012-6489120', service: 'Antenatal & Obstetric Ultrasound Scan', date: '2026-12-03', time: '09:30 AM' },
+      { name: 'Tan Mei Ling', ic: '940708-04-5830', phone: '+6016-2298741', service: 'Antenatal & Obstetric Ultrasound Scan', date: '2026-12-03', time: '11:00 AM' }
+    ],
+    inquiries: [
+      {
+        id: 'inq1',
+        channel: 'WhatsApp',
+        patientName: 'Aisyah Humairah Binti Zulkifli',
+        question: 'Can I bring my external blood test report from Hospital Melaka for tomorrow’s antenatal review?',
+        status: 'Pending Reply',
+        reply: ''
+      }
+    ],
+    chatHistory: {
+      web: [
+        { sender: 'bot', text: 'Hello! I am the <strong>MASA Medcare Clinic Melaka</strong> FAQ assistant. Ask me about operating hours (9:00 AM – 11:00 PM), services, ultrasound prep, or CompuMed panel info. If I cannot answer your question, I will escalate it to our clinic staff or doctor.' }
+      ],
+      whatsapp: [
+        { sender: 'bot', text: '<strong>MASA Medcare WhatsApp Bot:</strong> Welcome! Ask about clinic hours, KK queue flow, or CompuMed panel. Questions not covered in our FAQ will be escalated to clinic staff/doctor for reply.' }
+      ]
+    },
+    lastUnanswered: { web: '', whatsapp: '' },
+    whatsappLogs: [
+      { id: 'wa1', patient: 'Aisyah Humairah Binti Zulkifli', phone: '+6012-6489120', type: '24h Antenatal Scan Reminder', scheduled: 'Today, 09:00 AM', status: 'Delivered' },
+      { id: 'wa2', patient: 'Tan Mei Ling', phone: '+6016-2298741', type: '4-Week Follow-Up Ultrasound', scheduled: '2026-12-31, 09:00 AM', status: 'Scheduled' }
+    ],
+    auditLogs: [
+      { time: '09:05 AM', role: 'Receptionist', action: 'Checked in appointment & issued token A-001', ref: '920514-04-****' },
+      { time: '09:12 AM', role: 'Doctor', action: 'Completed consultation & issued e-prescription (M-001)', ref: '940708-04-5830' }
+    ]
+  };
+
+  let state = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function loadState() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.role === 'Dr. Shafiah') parsed.role = 'Doctor';
+        if (!parsed.previousStaffTab) parsed.previousStaffTab = 'reception';
+        if (typeof parsed.verifiedPatientId !== 'string') parsed.verifiedPatientId = '';
+        return parsed;
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+
+  function normalizeIC(ic) {
+    return (ic || '').replace(/[^0-9]/g, '');
+  }
+
+  function normalizePhone(phone) {
+    const digits = (phone || '').replace(/[^0-9]/g, '');
+    if (digits.startsWith('60')) return digits.slice(2);
+    if (digits.startsWith('0')) return digits.slice(1);
+    return digits;
+  }
+
+  function normalizeName(name) {
+    return (name || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  }
+
+  function toPatientFacingStatus(rawStatus) {
+    if (rawStatus === 'In Consultation') return 'In Consultation';
+    if (rawStatus === 'Called') return 'Being Called';
+    if (rawStatus === 'Completed') return 'Visit Completed';
+    if (rawStatus === 'Delayed' || rawStatus === 'Missed') return 'Waiting (Turn Deferred)';
+    return 'Waiting in Queue';
+  }
+
+  function updatePatientSearchPlaceholder() {
+    const methodEl = document.getElementById('patientSearchMethod');
+    const inputEl = document.getElementById('patientFullIcInput');
+    if (!methodEl || !inputEl) return;
+    if (methodEl.value === 'name') {
+      inputEl.placeholder = 'Full Name (e.g., Nurul Aina Binti Mohd Zaki)';
+    } else {
+      inputEl.placeholder = 'Full MyKad IC (e.g., 920514-04-5522)';
+    }
+  }
+
+  function updateBookingLookupPlaceholder() {
+    const methodEl = document.getElementById('myBookingSearchMethod');
+    const inputEl = document.getElementById('myBookingLookupInput');
+    if (!methodEl || !inputEl) return;
+    if (methodEl.value === 'name') {
+      inputEl.placeholder = 'Enter your Full Name (e.g., Aisyah Humairah Binti Zulkifli)';
+    } else {
+      inputEl.placeholder = 'Enter your Full IC (e.g., 920514-04-5522)';
+    }
+  }
+
+  function lookupMyAppointment() {
+    const methodEl = document.getElementById('myBookingSearchMethod');
+    const inputEl = document.getElementById('myBookingLookupInput');
+    const resultEl = document.getElementById('myBookingLookupResult');
+    if (!methodEl || !inputEl || !resultEl) return;
+
+    const method = methodEl.value;
+    const rawVal = inputEl.value.trim();
+
+    if (!rawVal) {
+      resultEl.innerHTML = '<span style="color:#991B1B;">Please enter your ' + (method === 'name' ? 'Full Name' : 'Full MyKad IC') + ' to check your appointment.</span>';
+      return;
+    }
+
+    let matched = [];
+    if (method === 'name') {
+      const targetName = normalizeName(rawVal);
+      matched = state.appointments.filter(a => normalizeName(a.name) === targetName);
+    } else {
+      const targetIC = normalizeIC(rawVal);
+      matched = state.appointments.filter(a => normalizeIC(a.ic) === targetIC);
+    }
+
+    if (!matched.length) {
+      resultEl.innerHTML = '<span style="color:#991B1B;">No matching appointment found for that entry.</span>';
+      return;
+    }
+
+    resultEl.innerHTML = matched.map(app =>
+      '<div style="padding:10px 12px;border-radius:10px;background:var(--blue-tint);border:1px solid var(--blue-primary);color:var(--text-primary);margin-bottom:8px;">' +
+      '<strong>' + app.name + '</strong><br>' +
+      'Service: <strong>' + app.service + '</strong><br>' +
+      'Date &amp; Slot: <strong>' + app.date + '</strong> at <strong>' + app.time + '</strong>' +
+      '</div>'
+    ).join('');
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('toastBanner');
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(window.toastTimer);
+    window.toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3400);
+  }
+
+  function maskIC(ic) {
+    if (state.role === 'Doctor') return ic;
+    const parts = ic.split('-');
+    if (parts.length === 3) {
+      return parts[0] + '-' + parts[1] + '-****';
+    }
+    return ic.slice(0, 6) + '****';
+  }
+
+  function getCurrentTimeStr() {
+    const now = new Date();
+    return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function addAuditLog(action, rawIC) {
+    const parts = rawIC.split('-');
+    const masked = parts.length === 3 ? parts[0] + '-' + parts[1] + '-****' : rawIC;
+    state.auditLogs.unshift({
+      time: getCurrentTimeStr(),
+      role: state.role,
+      action: action,
+      ref: masked
+    });
+  }
+
+  function playChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const notes = [523.25, 659.25];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.22);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime + idx * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.22 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + idx * 0.22);
+        osc.stop(ctx.currentTime + idx * 0.22 + 0.46);
+      });
+    } catch (e) {}
+  }
+
+  function toggleEdgeMode() {
+    state.isOnline = !state.isOnline;
+    if (state.isOnline && state.offlinePendingCount > 0) {
+      const count = state.offlinePendingCount;
+      state.offlinePendingCount = 0;
+      state.queue.forEach(q => { q.synced = true; });
+      addAuditLog('Auto-synced ' + count + ' local edge record(s) to cloud', 'SYSTEM-SYNC');
+      showToast('Wi-Fi Restored: ' + count + ' offline local record(s) synced automatically!');
+    } else if (!state.isOnline) {
+      showToast('Offline Local Edge Mode Active: Registration & Queue continue on clinic LAN.');
+    }
+    saveState();
+    renderAll();
+  }
+
+  function setRole(role) {
+    state.role = role;
+    if (state.activeTab === 'patient') {
+      state.activeTab = role === 'Doctor' ? 'doctor' : 'reception';
+    } else if (role === 'Doctor' && state.activeTab === 'reception') {
+      state.activeTab = 'doctor';
+    } else if (role === 'Receptionist' && state.activeTab === 'doctor') {
+      state.activeTab = 'reception';
+    }
+    state.previousStaffTab = state.activeTab;
+    addAuditLog('Switched active view role to ' + role + ' View', 'RBAC-SESSION');
+    saveState();
+    renderAll();
+    showToast('Switched to ' + role + ' View');
+  }
+
+  function togglePatientPOV(forceState) {
+    const currentlyInPatientPOV = state.activeTab === 'patient';
+    const targetPatientPOV = typeof forceState === 'boolean' ? forceState : !currentlyInPatientPOV;
+
+    if (targetPatientPOV) {
+      if (state.activeTab !== 'patient') {
+        state.previousStaffTab = state.activeTab;
+      }
+      state.activeTab = 'patient';
+      showToast('Switched to Patient POV Dashboard');
+    } else {
+      const fallbackTab = (state.previousStaffTab && state.previousStaffTab !== 'patient')
+        ? state.previousStaffTab
+        : (state.role === 'Doctor' ? 'doctor' : 'reception');
+      state.activeTab = fallbackTab;
+      showToast('Returned to ' + state.role + ' View');
+    }
+    saveState();
+    renderAll();
+  }
+
+  function switchTab(tabName) {
+    if (tabName !== 'patient') {
+      state.previousStaffTab = tabName;
+    }
+    state.activeTab = tabName;
+    saveState();
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.view-section').forEach(sec => {
+      sec.classList.toggle('active', sec.id === 'tab-' + tabName);
+    });
+    syncPovHeaderButton();
+  }
+
+  function syncPovHeaderButton() {
+    const isPatientPOV = state.activeTab === 'patient';
+    const navBar = document.querySelector('.nav-bar');
+    if (navBar) {
+      navBar.style.display = isPatientPOV ? 'none' : 'flex';
+    }
+    const povBtn = document.getElementById('headerPovToggle');
+    if (povBtn) {
+      povBtn.classList.toggle('active', isPatientPOV);
+    }
+  }
+
+  function lookupPatientByIC() {
+    const query = document.getElementById('icSearchInput').value.trim();
+    if (!query) {
+      showToast('Please enter a MyKad IC number to search.');
+      return;
+    }
+    const found = state.patients.find(p => p.ic.includes(query));
+    if (found) {
+      document.getElementById('regName').value = found.name;
+      document.getElementById('regIC').value = found.ic;
+      document.getElementById('regPhone').value = found.phone;
+      document.getElementById('regBP').value = found.bp;
+      document.getElementById('regBMI').value = found.bmi;
+      document.getElementById('regPanel').value = found.panel;
+      showToast('Patient record loaded from unified database (' + found.name + ')');
+    } else {
+      document.getElementById('regIC').value = query;
+      showToast('New patient IC detected. Complete form below to register.');
+    }
+  }
+
+  function handleQueueRegister(e) {
+    e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const ic = document.getElementById('regIC').value.trim();
+    const phone = document.getElementById('regPhone').value.trim();
+    const bp = document.getElementById('regBP').value.trim();
+    const bmi = document.getElementById('regBMI').value.trim();
+    const prefix = document.getElementById('regVisitType').value;
+    const panel = document.getElementById('regPanel').value;
+
+    const typeLabels = {
+      W: 'Walk-In General',
+      A: 'Appointment Check-In',
+      M: 'Maternal / Ultrasound',
+      P: 'Priority Senior'
+    };
+
+    const nextNum = state.counters[prefix] || 1;
+    state.counters[prefix] = nextNum + 1;
+    const token = prefix + '-' + String(nextNum).padStart(3, '0');
+
+    const existingIdx = state.patients.findIndex(p => p.ic === ic);
+    const patientObj = { name, ic, phone, bp, bmi, panel };
+    if (existingIdx >= 0) {
+      state.patients[existingIdx] = patientObj;
+    } else {
+      state.patients.push(patientObj);
+    }
+
+    const isSynced = state.isOnline;
+    if (!isSynced) {
+      state.offlinePendingCount += 1;
+    }
+
+    state.queue.push({
+      id: 'q' + Date.now(),
+      token: token,
+      prefix: prefix,
+      name: name,
+      ic: ic,
+      phone: phone,
+      bp: bp,
+      bmi: bmi,
+      visitType: typeLabels[prefix],
+      panel: panel,
+      status: 'Waiting',
+      diagnosis: '',
+      prescription: '',
+      synced: isSynced
+    });
+
+    addAuditLog('Registered patient & issued queue token ' + token, ic);
+    saveState();
+    renderAll();
+    e.target.reset();
+    document.getElementById('regBP').value = '120/80';
+    document.getElementById('regBMI').value = '22.5';
+
+    if (isSynced) {
+      showToast('Token ' + token + ' issued & synced to Waiting Room TV!');
+    } else {
+      showToast('Offline Edge Mode: Token ' + token + ' saved locally (Queued for cloud sync).');
+    }
+  }
+
+  function callNextPatient() {
+    const currentConsult = state.queue.find(q => q.status === 'In Consultation');
+    if (currentConsult) {
+      currentConsult.status = 'Completed';
+      if (!currentConsult.prescription) {
+        currentConsult.diagnosis = 'General Outpatient Consultation Completed';
+        currentConsult.prescription = 'Standard Outpatient Medication';
+      }
+    }
+
+    const calledPatient = state.queue.find(q => q.status === 'Called');
+    if (calledPatient) {
+      calledPatient.status = 'In Consultation';
+    }
+
+    const nextWaiting = state.queue.find(q => q.status === 'Waiting');
+    if (nextWaiting) {
+      nextWaiting.status = 'Called';
+      playChime();
+      addAuditLog('Called token ' + nextWaiting.token + ' (' + nextWaiting.name + ')', nextWaiting.ic);
+      showToast('Now Calling ' + nextWaiting.token + ' (' + nextWaiting.name + ')');
+    } else if (calledPatient) {
+      showToast(calledPatient.token + ' (' + calledPatient.name + ') moved to In Consultation.');
+    } else {
+      showToast('No waiting patients in queue. Check Delayed or Missed tokens to re-queue.');
+    }
+
+    saveState();
+    renderAll();
+  }
+
+  function markQueueStatus(id, newStatus) {
+    const item = state.queue.find(q => q.id === id);
+    if (!item) return;
+
+    if (newStatus === 'In Consultation') {
+      state.queue.forEach(other => {
+        if (other.id !== id && other.status === 'In Consultation') {
+          other.status = 'Completed';
+          if (!other.prescription) {
+            other.diagnosis = 'General Outpatient Consultation Completed';
+            other.prescription = 'Standard Outpatient Medication';
+          }
+        }
+      });
+    }
+
+    item.status = newStatus;
+
+    if (newStatus === 'Called' || newStatus === 'In Consultation') {
+      playChime();
+    }
+
+    if (newStatus === 'Delayed') {
+      const idx = state.queue.indexOf(item);
+      if (idx >= 0) {
+        state.queue.splice(idx, 1);
+        state.queue.push(item);
+      }
+    }
+
+    addAuditLog('Updated token ' + item.token + ' status to ' + newStatus, item.ic);
+    saveState();
+    renderAll();
+    showToast('Token ' + item.token + ' marked as ' + newStatus);
+  }
+
+  function verifyPatientTurnByIC() {
+    const methodEl = document.getElementById('patientSearchMethod');
+    const searchMethod = methodEl ? methodEl.value : 'ic';
+    const rawQuery = document.getElementById('patientFullIcInput').value.trim();
+    const rawPhone = document.getElementById('patientVerifyPhoneInput').value.trim();
+    const targetPhone = normalizePhone(rawPhone);
+
+    let matches = [];
+
+    if (searchMethod === 'name') {
+      const targetName = normalizeName(rawQuery);
+      if (targetName.length < 3) {
+        state.verifiedPatientId = '';
+        saveState();
+        renderAll();
+        showToast('Please enter your full name (e.g., Nurul Aina Binti Mohd Zaki).');
+        return;
+      }
+      matches = state.queue.filter(q => normalizeName(q.name) === targetName);
+      if (!matches.length) {
+        state.verifiedPatientId = '';
+        saveState();
+        renderAll();
+        showToast('No active visit found under that full name.');
+        return;
+      }
+    } else {
+      const icDigits = normalizeIC(rawQuery);
+      if (icDigits.length !== 12) {
+        state.verifiedPatientId = '';
+        saveState();
+        renderAll();
+        showToast('Please enter your complete 12-digit MyKad IC number (e.g., 920514-04-5522).');
+        return;
+      }
+      matches = state.queue.filter(q => normalizeIC(q.ic) === icDigits);
+      if (!matches.length) {
+        state.verifiedPatientId = '';
+        saveState();
+        renderAll();
+        showToast('No active visit found for that MyKad IC number.');
+        return;
+      }
+    }
+
+    const activeMatches = matches.filter(q => q.status !== 'Completed');
+    let candidateList = activeMatches.length ? activeMatches : matches;
+
+    if (targetPhone) {
+      const phoneFiltered = candidateList.filter(q => normalizePhone(q.phone) === targetPhone);
+      if (!phoneFiltered.length) {
+        state.verifiedPatientId = '';
+        saveState();
+        renderAll();
+        showToast('Phone number did not match this patient visit.');
+        return;
+      }
+      candidateList = phoneFiltered;
+    }
+
+    if (searchMethod === 'name' && candidateList.length > 1 && !targetPhone) {
+      state.verifiedPatientId = '';
+      saveState();
+      renderAll();
+      showToast('Multiple visits share that name. Please also enter your phone number to confirm.');
+      return;
+    }
+
+    const chosen = candidateList[0];
+    state.verifiedPatientId = chosen.id;
+    addAuditLog('Patient checked own queue turn (' + chosen.token + ')', chosen.ic);
+    saveState();
+    renderAll();
+    showToast('Found your visit: Queue Token ' + chosen.token);
+  }
+
+  function patientDelayMyTurn() {
+    if (!state.verifiedPatientId) {
+      showToast('Please look up your visit by Full IC or Full Name first.');
+      return;
+    }
+    const item = state.queue.find(q => q.id === state.verifiedPatientId);
+    if (!item) {
+      showToast('Your visit record was not found.');
+      return;
+    }
+    if (item.status === 'Completed' || item.status === 'In Consultation') {
+      showToast('Your turn is already in consultation or completed.');
+      return;
+    }
+    item.status = 'Delayed';
+    const idx = state.queue.indexOf(item);
+    if (idx >= 0) {
+      state.queue.splice(idx, 1);
+      state.queue.push(item);
+    }
+    addAuditLog('Patient requested turn delay on token ' + item.token, item.ic);
+    saveState();
+    renderAll();
+    showToast('Delay requested for your token ' + item.token + '. Your place in line has been adjusted.');
+  }
+
+  function completeConsultation(e) {
+    e.preventDefault();
+    const active = state.queue.find(q => q.status === 'In Consultation') || state.queue.find(q => q.status === 'Called');
+    if (!active) {
+      showToast('No active patient currently in consultation.');
+      return;
+    }
+
+    const diagnosis = document.getElementById('docDiagnosis').value.trim();
+    const prescription = document.getElementById('docPrescription').value.trim();
+    const followUpDate = document.getElementById('docFollowUpDate').value;
+
+    active.diagnosis = diagnosis;
+    active.prescription = prescription;
+    active.status = 'Completed';
+
+    state.whatsappLogs.unshift({
+      id: 'wa' + Date.now(),
+      patient: active.name,
+      phone: active.phone,
+      type: 'Follow-Up Visit & Medication Reminder',
+      scheduled: followUpDate + ', 09:00 AM',
+      status: 'Scheduled'
+    });
+
+    addAuditLog('Completed consultation & scheduled follow-up for ' + active.token, active.ic);
+    e.target.reset();
+    saveState();
+    renderAll();
+    showToast('Consultation completed & sent to Pharmacy! Follow-up reminder scheduled.');
+  }
+
+  function dispenseMedication(id) {
+    const item = state.queue.find(q => q.id === id);
+    if (item) {
+      item.status = 'Completed';
+      addAuditLog('Dispensed medication & closed visit ' + item.token, item.ic);
+      saveState();
+      renderAll();
+      showToast('Medication dispensed for ' + item.token + ' (' + item.name + ')');
+    }
+  }
+
+  function handleOnlineBooking(e) {
+    e.preventDefault();
+    const name = document.getElementById('bookName').value.trim();
+    const ic = document.getElementById('bookIC').value.trim();
+    const phone = document.getElementById('bookPhone').value.trim();
+    const service = document.getElementById('bookService').value;
+    const date = document.getElementById('bookDate').value;
+    const time = document.getElementById('bookTime').value;
+
+    state.appointments.push({ name, ic, phone, service, date, time });
+    state.whatsappLogs.unshift({
+      id: 'wa' + Date.now(),
+      patient: name,
+      phone: phone,
+      type: 'Booking Confirmation (' + service + ')',
+      scheduled: date + ' at ' + time,
+      status: 'Delivered'
+    });
+
+    addAuditLog('Online appointment booked for ' + service, ic);
+    saveState();
+    renderAll();
+
+    const box = document.getElementById('bookingConfirmBox');
+    box.innerHTML = '<strong>Appointment Confirmed!</strong><br>Patient: ' + name + '<br>Service: ' + service + '<br>Date &amp; Time: ' + date + ' at ' + time + '<br><em>Automated WhatsApp confirmation sent to ' + phone + '.</em>';
+    box.classList.add('show');
+    const lookupInput = document.getElementById('myBookingLookupInput');
+    const lookupMethod = document.getElementById('myBookingSearchMethod');
+    if (lookupInput && lookupMethod) {
+      lookupMethod.value = 'ic';
+      updateBookingLookupPlaceholder();
+      lookupInput.value = ic;
+      lookupMyAppointment();
+    }
+    e.target.reset();
+    showToast('Online appointment confirmed & WhatsApp notice sent!');
+  }
+
+  function getFaqAnswer(question) {
+    const q = question.toLowerCase();
+    if (q.includes('hour') || q.includes('open') || q.includes('time') || q.includes('close')) {
+      return 'MASA Medcare Clinic Melaka is open daily from <strong>9:00 AM to 11:00 PM</strong> (peak hours: 9:00 AM–12:00 PM and 9:00 PM–11:00 PM).';
+    }
+    if (q.includes('panel') || q.includes('compumed') || q.includes('insurance') || q.includes('pmcare')) {
+      return 'Yes, we support <strong>CompuMed Services Sdn. Bhd.</strong> and major corporate panels. Please bring your MyKad IC and panel card/details.';
+    }
+    if (q.includes('service') || q.includes('ultrasound') || q.includes('scan') || q.includes('vaccine') || q.includes('women')) {
+      return 'We provide General Medical Consultations, Antenatal &amp; Obstetric Ultrasound Scans, Women’s Health, Vaccinations, Blood Screenings, Wound Care, and Home Monitoring.';
+    }
+    if (q.includes('prep') || q.includes('prepare') || q.includes('drink') || q.includes('water')) {
+      return 'For early obstetric/pelvic ultrasound scans, drinking plain water about 45–60 minutes before your scan often helps improve imaging clarity—our staff will confirm based on your trimester.';
+    }
+    if (q.includes('queue') || q.includes('walk') || q.includes('book') || q.includes('kk')) {
+      return 'You can book online or walk in at our Ayer Molek counter. Patients receive a <strong>Klinik Kesihatan-style queue token</strong> shown on our Waiting Room TV, with options to delay if needed.';
+    }
+    return null;
+  }
+
+  function escalateInquiryToStaff(channel, questionText) {
+    const patientObj = (state.verifiedPatientId && state.queue.find(q => q.id === state.verifiedPatientId)) || state.patients[0];
+    const cleanQ = questionText && questionText.trim()
+      ? questionText.trim()
+      : 'Patient requested human staff/doctor assistance after FAQ check.';
+
+    const alreadyExists = state.inquiries.some(
+      inq => inq.channel === (channel === 'whatsapp' ? 'WhatsApp' : 'Web Chat') &&
+             inq.question === cleanQ &&
+             inq.status === 'Pending Reply'
+    );
+
+    if (!alreadyExists) {
+      state.inquiries.unshift({
+        id: 'inq' + Date.now(),
+        channel: channel === 'whatsapp' ? 'WhatsApp' : 'Web Chat',
+        patientName: patientObj ? patientObj.name : 'Clinic Patient',
+        question: cleanQ,
+        status: 'Pending Reply',
+        reply: ''
+      });
+    }
+
+    const msg = 'I could not find a standard FAQ answer for that. I have escalated your inquiry to our <strong>Clinic Staff &amp; Doctor</strong> so they can reply directly.';
+    state.chatHistory[channel].push({ sender: 'alert', text: msg });
+    addAuditLog('Escalated unanswered ' + channel + ' inquiry to Staff/Doctor queue', patientObj ? patientObj.ic : 'INQUIRY');
+    saveState();
+    renderAll();
+    showToast('Inquiry escalated to Doctor & Staff Reply Console.');
+  }
+
+  function askChannelFaq(channel, preset) {
+    state.chatHistory[channel].push({ sender: 'user', text: preset });
+    const ans = getFaqAnswer(preset);
+    if (ans) {
+      state.lastUnanswered[channel] = '';
+      state.chatHistory[channel].push({ sender: 'bot', text: ans });
+    } else {
+      state.lastUnanswered[channel] = preset;
+      escalateInquiryToStaff(channel, preset);
+    }
+    saveState();
+    renderAll();
+  }
+
+  function handleChannelChatSubmit(e, channel) {
+    e.preventDefault();
+    const inputId = channel === 'whatsapp' ? 'waChatInput' : 'webChatInput';
+    const input = document.getElementById(inputId);
+    const text = input.value.trim();
+    if (!text) return;
+
+    state.chatHistory[channel].push({ sender: 'user', text: text });
+    const ans = getFaqAnswer(text);
+    if (ans) {
+      state.lastUnanswered[channel] = '';
+      state.chatHistory[channel].push({ sender: 'bot', text: ans });
+    } else {
+      state.lastUnanswered[channel] = text;
+      escalateInquiryToStaff(channel, text);
+    }
+    input.value = '';
+    saveState();
+    renderAll();
+  }
+
+  function escalateLastOrManual(channel) {
+    const q = state.lastUnanswered[channel] || 'Patient requested direct staff/doctor reply for a specific inquiry.';
+    escalateInquiryToStaff(channel, q);
+  }
+
+  function useSuggestedReply(inqId) {
+    const textarea = document.getElementById('replyBox-' + inqId);
+    if (!textarea) return;
+    textarea.value = 'Thank you for contacting MASA Medcare Clinic Melaka. Please bring your relevant documents/IC and our doctor or nurse will assist you during your visit or follow-up.';
+  }
+
+  function sendStaffReply(inqId) {
+    const textarea = document.getElementById('replyBox-' + inqId);
+    if (!textarea) return;
+    const replyText = textarea.value.trim();
+    if (!replyText) {
+      showToast('Please enter a reply before sending.');
+      return;
+    }
+
+    const inq = state.inquiries.find(i => i.id === inqId);
+    if (!inq) return;
+
+    inq.reply = replyText;
+    inq.status = 'Replied by ' + state.role;
+
+    const targetChannel = inq.channel === 'WhatsApp' ? 'whatsapp' : 'web';
+    state.chatHistory[targetChannel].push({
+      sender: 'bot',
+      text: '<strong>Reply from ' + state.role + ' (MASA Medcare):</strong> ' + replyText
+    });
+
+    if (inq.channel === 'WhatsApp') {
+      state.whatsappLogs.unshift({
+        id: 'wa' + Date.now(),
+        patient: inq.patientName,
+        phone: '+6012-6489120',
+        type: 'Staff/Doctor Inquiry Reply',
+        scheduled: getCurrentTimeStr(),
+        status: 'Delivered'
+      });
+    }
+
+    addAuditLog('Replied to escalated ' + inq.channel + ' inquiry from ' + inq.patientName, 'INQUIRY-REPLY');
+    saveState();
+    renderAll();
+    showToast('Reply sent back to ' + inq.patientName + ' (' + inq.channel + ')');
+  }
+
+  function triggerWhatsappReminder(id) {
+    const log = state.whatsappLogs.find(w => w.id === id);
+    if (log) {
+      log.status = 'Delivered';
+      addAuditLog('Dispatched automated WhatsApp reminder (' + log.type + ')', log.phone);
+      saveState();
+      renderAll();
+      showToast('WhatsApp reminder delivered to ' + log.patient + ' (' + log.phone + ')');
+    }
+  }
+
+  function resetDemoData() {
+    localStorage.removeItem(STORAGE_KEY);
+    state = JSON.parse(JSON.stringify(defaultState));
+    setDefaultDates();
+    renderAll();
+    showToast('Demo data reset to clean initial clinic state.');
+  }
+
+  function setDefaultDates() {
+    const today = new Date().toISOString().split('T')[0];
+    const bookDate = document.getElementById('bookDate');
+    const docDate = document.getElementById('docFollowUpDate');
+    if (bookDate && !bookDate.value) bookDate.value = today;
+    if (docDate && !docDate.value) {
+      const nextMonth = new Date(Date.now() + 28 * 86400000).toISOString().split('T')[0];
+      docDate.value = nextMonth;
+    }
+  }
+
+  function renderAll() {
+    const edgeBtn = document.getElementById('edgeSyncBtn');
+    const edgeLbl = document.getElementById('edgeSyncLabel');
+    edgeBtn.className = 'pill-toggle ' + (state.isOnline ? 'online' : 'offline');
+    edgeLbl.textContent = state.isOnline
+      ? 'Local Edge + Cloud Sync: ONLINE'
+      : 'Local Edge Mode: OFFLINE (LAN Active)';
+
+    document.getElementById('roleRecBtn').classList.toggle('active', state.role === 'Receptionist');
+    document.getElementById('roleDocBtn').classList.toggle('active', state.role === 'Doctor');
+    syncPovHeaderButton();
+
+    const waitingItems = state.queue.filter(q => q.status === 'Waiting');
+    const delayedMissedItems = state.queue.filter(q => q.status === 'Delayed' || q.status === 'Missed');
+    document.getElementById('kpiWaiting').textContent = waitingItems.length;
+    document.getElementById('kpiDelayedMissed').textContent = delayedMissedItems.length;
+    document.getElementById('kpiBookings').textContent = state.appointments.length + state.queue.length;
+    document.getElementById('kpiOfflineQueue').textContent = state.offlinePendingCount;
+    document.getElementById('kpiOfflineNote').textContent = state.offlinePendingCount > 0
+      ? 'Queued locally — click ONLINE to sync'
+      : 'All records synced to cloud';
+
+    const qBody = document.getElementById('queueTableBody');
+    qBody.innerHTML = '';
+    state.queue.forEach(item => {
+      const tokenClass = (item.prefix === 'M' || item.prefix === 'P') ? 'token-m' : 'token-w';
+      const statusClass = item.status === 'In Consultation'
+        ? 'status-serving'
+        : item.status === 'Called'
+        ? 'status-called'
+        : item.status === 'Delayed'
+        ? 'status-delayed'
+        : item.status === 'Missed'
+        ? 'status-missed'
+        : item.status === 'Completed'
+        ? 'status-completed'
+        : 'status-waiting';
+
+      const syncTag = item.synced ? '' : ' <span style="font-size:11px;color:#C46F8E;">(Local)</span>';
+      let actionButtons = '';
+      if (item.status === 'Waiting') {
+        actionButtons =
+          '<button type="button" class="btn btn-soft-blue" style="padding:4px 8px;font-size:11.5px;" onclick="markQueueStatus(\'' + item.id + '\', \'Called\')">Call</button>' +
+          '<button type="button" class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" onclick="markQueueStatus(\'' + item.id + '\', \'Delayed\')">Delay</button>' +
+          '<button type="button" class="btn btn-soft-pink" style="padding:4px 8px;font-size:11.5px;" onclick="markQueueStatus(\'' + item.id + '\', \'Missed\')">Missed</button>';
+      } else if (item.status === 'Called') {
+        actionButtons =
+          '<button type="button" class="btn btn-soft-blue" style="padding:4px 8px;font-size:11.5px;" onclick="markQueueStatus(\'' + item.id + '\', \'In Consultation\')">Consult</button>' +
+          '<button type="button" class="btn btn-outline" style="padding:4px 8px;font-size:11.5px;" onclick="markQueueStatus(\'' + item.id + '\', \'Delayed\')">Delay</button>' +
+          '<button type="button" class="btn btn-soft-pink" style="padding:4px 8px;font-size:11.5px;" onclick="markQueueStatus(\'' + item.id + '\', \'Missed\')">Missed</button>';
+      } else if (item.status === 'Delayed' || item.status === 'Missed') {
+        actionButtons =
+          '<button type="button" class="btn btn-soft-blue" style="padding:4px 8px;font-size:11.5px;" onclick="markQueueStatus(\'' + item.id + '\', \'Waiting\')">Re-Queue</button>' +
+          '<button type="button" class="btn btn-soft-pink" style="padding:4px 8px;font-size:11.5px;" onclick="markQueueStatus(\'' + item.id + '\', \'Called\')">Call</button>';
+      } else if (item.status === 'In Consultation') {
+        actionButtons =
+          '<button type="button" class="btn btn-soft-blue" style="padding:4px 8px;font-size:11.5px;" onclick="markQueueStatus(\'' + item.id + '\', \'Completed\')">Complete</button>';
+      } else {
+        actionButtons = '—';
+      }
+
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><span class="token-badge ' + tokenClass + '">' + item.token + '</span>' + syncTag + '</td>' +
+        '<td><strong>' + item.name + '</strong><br><span style="font-size:12px;color:#64748B;">' + maskIC(item.ic) + ' • ' + item.visitType + '</span></td>' +
+        '<td>BP: ' + item.bp + '<br><span style="font-size:12px;color:#64748B;">BMI: ' + item.bmi + '</span></td>' +
+        '<td>' + item.panel + '</td>' +
+        '<td><span class="status-badge ' + statusClass + '">' + item.status + '</span></td>' +
+        '<td><div class="action-row">' + actionButtons + '</div></td>';
+      qBody.appendChild(tr);
+    });
+
+    const activeServing = state.queue.find(q => q.status === 'Called' || q.status === 'In Consultation');
+    const tvBox = document.getElementById('tvNowServingCard');
+    if (activeServing) {
+      tvBox.className = 'now-serving-box' + ((activeServing.prefix === 'M' || activeServing.prefix === 'P') ? ' maternal' : '');
+      document.getElementById('tvCurrentToken').textContent = activeServing.token;
+      document.getElementById('tvCurrentPatient').textContent = activeServing.name + ' (' + activeServing.status + ')';
+    } else {
+      tvBox.className = 'now-serving-box';
+      document.getElementById('tvCurrentToken').textContent = 'READY';
+      document.getElementById('tvCurrentPatient').textContent = 'Awaiting Next Patient Call';
+    }
+
+    const tvNext = document.getElementById('tvNextList');
+    tvNext.innerHTML = '';
+    if (waitingItems.length === 0) {
+      tvNext.innerHTML = '<div class="next-item"><span>No patients currently waiting in queue.</span></div>';
+    } else {
+      waitingItems.forEach(w => {
+        const tokenClass = (w.prefix === 'M' || w.prefix === 'P') ? 'token-m' : 'token-w';
+        const div = document.createElement('div');
+        div.className = 'next-item';
+        div.innerHTML =
+          '<div><span class="token-badge ' + tokenClass + '">' + w.token + '</span> <strong style="margin-left:8px;">' + w.name + '</strong></div>' +
+          '<span style="font-size:12px;color:#64748B;">' + w.visitType + '</span>';
+        tvNext.appendChild(div);
+      });
+    }
+
+    const tvDelayedMissed = document.getElementById('tvDelayedMissedList');
+    tvDelayedMissed.innerHTML = delayedMissedItems.length
+      ? delayedMissedItems.map(d => {
+          const cls = d.status === 'Missed' ? 'missed' : 'delayed';
+          return '<div class="tv-chip ' + cls + '">' + d.token + ' • ' + d.name + ' (' + d.status + ')</div>';
+        }).join('')
+      : '<span style="font-size:12.5px;color:#64748B;">None</span>';
+
+    const povPatient = state.verifiedPatientId
+      ? state.queue.find(q => q.id === state.verifiedPatientId)
+      : null;
+    const delayBtn = document.getElementById('patientDelayBtn');
+    const verifyMsg = document.getElementById('patientVerifyMsg');
+    const searchMethodVal = document.getElementById('patientSearchMethod')
+      ? document.getElementById('patientSearchMethod').value
+      : 'ic';
+
+    if (povPatient) {
+      const friendlyStatus = toPatientFacingStatus(povPatient.status);
+      const canDelay = povPatient.status !== 'Completed' && povPatient.status !== 'In Consultation';
+      delayBtn.disabled = !canDelay;
+      verifyMsg.textContent = 'Visit verified for Token ' + povPatient.token + ' (' + povPatient.visitType + ') • Status: ' + friendlyStatus + '.';
+      document.getElementById('povMyToken').textContent = povPatient.token;
+      document.getElementById('povMyType').textContent = povPatient.visitType;
+      document.getElementById('povMyStatus').textContent = friendlyStatus;
+      document.getElementById('povQueueSummary').textContent = 'Queue Token ' + povPatient.token + ' • ' + povPatient.visitType + ' • ' + friendlyStatus;
+      document.getElementById('povNowCalled').textContent = activeServing ? activeServing.token : '—';
+      const aheadCount = waitingItems.filter(w => w.id !== povPatient.id).length;
+      document.getElementById('povAheadCount').textContent = povPatient.status === 'Waiting'
+        ? 'Patients ahead of you: ' + aheadCount
+        : 'Current turn: ' + friendlyStatus;
+      document.getElementById('povEstWait').textContent = (povPatient.status === 'In Consultation' || povPatient.status === 'Called')
+        ? 'Your Turn Now'
+        : povPatient.status === 'Waiting'
+        ? ((aheadCount + 1) * 7) + ' min'
+        : povPatient.status === 'Completed'
+        ? 'Completed'
+        : 'Deferred';
+    } else {
+      delayBtn.disabled = true;
+      verifyMsg.textContent = searchMethodVal === 'name'
+        ? 'Enter your Full Name above to check your turn. Add your phone number if more than one match exists.'
+        : 'Enter your Full 12-digit MyKad IC above to check your turn. No other patients\' details are shown.';
+      document.getElementById('povMyToken').textContent = '—';
+      document.getElementById('povMyType').textContent = 'Not checked yet';
+      document.getElementById('povMyStatus').textContent = '—';
+      document.getElementById('povQueueSummary').textContent = 'Search your visit using your Full MyKad IC or Full Name to check your turn';
+      document.getElementById('povNowCalled').textContent = activeServing ? activeServing.token : '—';
+      document.getElementById('povAheadCount').textContent = 'Check your visit to see position';
+      document.getElementById('povEstWait').textContent = '—';
+    }
+
+    ['web', 'whatsapp'].forEach(ch => {
+      const winId = ch === 'whatsapp' ? 'waChatWindow' : 'webChatWindow';
+      const win = document.getElementById(winId);
+      win.innerHTML = '';
+      state.chatHistory[ch].forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'chat-msg ' + m.sender;
+        div.innerHTML = m.text;
+        win.appendChild(div);
+      });
+      win.scrollTop = win.scrollHeight;
+    });
+
+    const buildInquiryHtml = (allowReply) => {
+      if (!state.inquiries.length) {
+        return '<div style="font-size:13px;color:#64748B;">No unanswered inquiries escalated yet.</div>';
+      }
+      return state.inquiries.map(inq => {
+        const badgeClass = inq.status === 'Pending Reply' ? 'status-delayed' : 'status-completed';
+        const replyBlock = allowReply && inq.status === 'Pending Reply'
+          ? '<textarea id="replyBox-' + inq.id + '" rows="2" placeholder="Type reply from ' + state.role + ' View..."></textarea>' +
+            '<div class="action-row">' +
+            '<button type="button" class="btn btn-blue" style="padding:6px 12px;font-size:12px;" onclick="sendStaffReply(\'' + inq.id + '\')">Send Reply to ' + inq.channel + '</button>' +
+            '<button type="button" class="btn btn-outline" style="padding:6px 12px;font-size:12px;" onclick="useSuggestedReply(\'' + inq.id + '\')">Fill Draft</button>' +
+            '</div>'
+          : (inq.reply ? '<div style="font-size:12.5px;background:#FFFFFF;padding:8px 10px;border-radius:8px;border:1px solid #E2E8F0;"><strong>Reply:</strong> ' + inq.reply + '</div>' : '');
+
+        return '<div class="inquiry-card">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+          '<div><strong>' + inq.patientName + '</strong> <span style="font-size:12px;color:#64748B;">• via ' + inq.channel + '</span></div>' +
+          '<span class="status-badge ' + badgeClass + '">' + inq.status + '</span>' +
+          '</div>' +
+          '<div style="font-size:13px;">"' + inq.question + '"</div>' +
+          replyBlock +
+          '</div>';
+      }).join('');
+    };
+
+    document.getElementById('receptionInquiryList').innerHTML = buildInquiryHtml(true);
+    document.getElementById('doctorInquiryList').innerHTML = buildInquiryHtml(true);
+    document.getElementById('waEscalatedStatusList').innerHTML = buildInquiryHtml(false);
+
+    const docFormInputs = document.querySelectorAll('#consultForm input, #consultForm textarea, #consultForm button');
+    const isDoctor = state.role === 'Doctor';
+    document.getElementById('docAccessSubtitle').textContent = isDoctor
+      ? 'Doctor View Active — Full Clinical Access Enabled'
+      : 'Read-Only Preview in Receptionist View — Switch to Doctor View to prescribe';
+    docFormInputs.forEach(el => {
+      el.disabled = !isDoctor;
+      el.style.opacity = isDoctor ? '1' : '0.6';
+    });
+
+    const statusBadgeEl = document.getElementById('docConsultStatusBadge');
+    if (activeServing) {
+      document.getElementById('docPatientName').textContent = activeServing.name;
+      document.getElementById('docPatientMeta').textContent = 'Token: ' + activeServing.token + ' • IC: ' + maskIC(activeServing.ic) + ' • ' + activeServing.panel;
+      document.getElementById('docPatientBP').textContent = activeServing.bp + ' mmHg';
+      document.getElementById('docPatientBMI').textContent = activeServing.bmi + ' kg/m²';
+      document.getElementById('docPatientType').textContent = activeServing.visitType;
+      statusBadgeEl.textContent = activeServing.status;
+      statusBadgeEl.className = 'status-badge ' + (activeServing.status === 'Called' ? 'status-called' : 'status-serving');
+    } else {
+      document.getElementById('docPatientName').textContent = 'No Active Consultation';
+      document.getElementById('docPatientMeta').textContent = 'Click "Call Next Patient" to bring the next patient into queue';
+      document.getElementById('docPatientBP').textContent = '—';
+      document.getElementById('docPatientBMI').textContent = '—';
+      document.getElementById('docPatientType').textContent = '—';
+      statusBadgeEl.textContent = 'Idle';
+      statusBadgeEl.className = 'status-badge status-waiting';
+    }
+
+    const pharmBody = document.getElementById('pharmacyTableBody');
+    pharmBody.innerHTML = '';
+    const pharmItems = state.queue.filter(q => q.prescription || q.status === 'Completed');
+    pharmItems.forEach(p => {
+      const notesDisplay = isDoctor
+        ? '<strong>' + (p.diagnosis || 'Consultation Note') + '</strong><br><span style="font-size:12px;color:#64748B;">Rx: ' + (p.prescription || 'Pending') + '</span>'
+        : '<span style="font-size:12px;color:#64748B;">[Clinical Diagnosis Restricted]</span><br>Rx: ' + (p.prescription || 'Pending');
+
+      const statusBadge = p.status === 'Completed'
+        ? '<span class="status-badge status-completed">Completed</span>'
+        : '<span class="status-badge status-pharmacy">Ready at Pharmacy</span>';
+
+      const actionBtn = p.status !== 'Completed'
+        ? '<button type="button" class="btn btn-soft-pink" style="padding:5px 10px;font-size:12px;" onclick="dispenseMedication(\'' + p.id + '\')">Dispense</button>'
+        : '—';
+
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><span class="token-badge token-w">' + p.token + '</span></td>' +
+        '<td><strong>' + p.name + '</strong></td>' +
+        '<td>' + notesDisplay + '</td>' +
+        '<td>' + statusBadge + '</td>' +
+        '<td>' + actionBtn + '</td>';
+      pharmBody.appendChild(tr);
+    });
+
+    const waBody = document.getElementById('whatsappTableBody');
+    waBody.innerHTML = '';
+    state.whatsappLogs.forEach(w => {
+      const badge = w.status === 'Delivered'
+        ? '<span class="status-badge status-completed">Delivered</span>'
+        : '<span class="status-badge status-waiting">Scheduled</span>';
+      const btn = w.status !== 'Delivered'
+        ? '<button type="button" class="btn btn-soft-blue" style="padding:5px 10px;font-size:12px;" onclick="triggerWhatsappReminder(\'' + w.id + '\')">Send Now</button>'
+        : '—';
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><strong>' + w.patient + '</strong><br><span style="font-size:12px;color:#64748B;">' + w.phone + '</span></td>' +
+        '<td>' + w.type + '</td>' +
+        '<td>' + w.scheduled + '</td>' +
+        '<td>' + badge + '</td>' +
+        '<td>' + btn + '</td>';
+      waBody.appendChild(tr);
+    });
+
+    const auditBody = document.getElementById('auditTableBody');
+    auditBody.innerHTML = '';
+    state.auditLogs.slice(0, 12).forEach(log => {
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + log.time + '</td>' +
+        '<td><strong>' + log.role + '</strong></td>' +
+        '<td>' + log.action + '</td>' +
+        '<td><span style="font-family:monospace;font-size:12px;">' + log.ref + '</span></td>';
+      auditBody.appendChild(tr);
+    });
+
+    switchTab(state.activeTab);
+  }
+
+  function callSpecific(id) {
+    const current = state.queue.find(q => q.status === 'Now Serving');
+    if (current) {
+      current.status = 'Pharmacy';
+      if (!current.prescription) {
+        current.diagnosis = 'General Outpatient Consultation Completed';
+        current.prescription = 'Standard Outpatient Medication';
+      }
+    }
+    const target = state.queue.find(q => q.id === id);
+    if (target) {
+      target.status = 'Now Serving';
+      playChime();
+      addAuditLog('Called token ' + target.token + ' to Consultation Room 1', target.ic);
+      saveState();
+      renderAll();
+      showToast('Now Calling ' + target.token + ' (' + target.name + ') to Room 1');
+    }
+  }
+
+  window.onload = function () {
+    setDefaultDates();
+    updatePatientSearchPlaceholder();
+    updateBookingLookupPlaceholder();
+    renderAll();
+  };
+</script>
+</body>
+</html>
